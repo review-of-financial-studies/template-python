@@ -1,0 +1,11 @@
+[project]
+name = "template-python"
+version = "0.1.0"
+requires-python = ">= 3.13"
+dependencies = [
+    "css-inline>=0.18.0",
+    "plotnine>=0.15.1",
+    "polars>=1.35.2",
+    "pyarrow>=22.0.0",
+    "pyfixest>=0.40.1",
+]
