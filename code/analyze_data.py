@@ -29,7 +29,9 @@ plot = (
     )
 )
 
-plot.save("results/figures/unemployment_inflation.png", width=14, height=8, dpi=100)
+plot.save(
+    "results/figures/unemployment_inflation.png", width=14, height=8, dpi=100
+)
 
 model = pf.feols("unemployment_rate ~ inflation", data=macro_data)
 
