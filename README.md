@@ -117,12 +117,12 @@ The code was last run on a **standard desktop machine with MacOS with an interne
 
 The replication package contains four Python scripts:
 
-1. **`main.py`**: Master file that creates required folders, runs all programs in sequence and creates a log file
+1. **`main.py`**: Master file that creates required folders and runs all programs in sequence
 2. **`code/download_raw_data.py`**: Downloads raw unemployment and CPI data from FRED and saves them as Parquet files in `data/raw/`
 3. **`code/create_analysis_data.py`**: Merges the raw datasets, calculates year-over-year inflation rates, formats dates, and creates the final analysis dataset
 4. **`code/analyze_data.py`**: Produces the scatterplot with fitted line and runs the regression analysis
 
-All results are automatically saved to the appropriate directories (`results/figures/`, `results/tables/`, and `results/log/`).
+All results are automatically saved to the appropriate directories (`results/figures/` and `results/tables/`).
 
 ### License for Code
 
@@ -157,7 +157,6 @@ The master file will:
 - Download the raw data from FRED
 - Process and merge the data
 - Generate the figure and regression table
-- Create a log file documenting all steps
 
 ## List of Tables and Programs
 
