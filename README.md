@@ -149,9 +149,9 @@ The replication package expects the following directory structure (folders will 
 ### Replication Steps
 
 1. Ensure you have Python 3.13 installed
-2. Ensure you have `uv` installed
-3. Run `uv sync` to install dependencies
-4. Ensure you have an active internet connection
+2. Ensure you have an active internet connection
+3. Open a terminal with the working directory in the replication package root folder
+4. Run `uv sync` to install dependencies
 5. Run `uv run python main.py`
 
 The main file will:
