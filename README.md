@@ -74,8 +74,9 @@ The Consumer Price Index for All Urban Consumers (CPI-U) data is also sourced fr
 - [X] The replication package contains one or more programs to install all dependencies and set up the necessary directory structure.
 
 - **Python** (code was last run with version 3.13.1)
-- `uv` package manager installed  (e.g., via `pip install uv`)
-- Various Python packages recorded in the `pyproject.toml` and `uv.lock`. By running `uv sync`, the required packages and their versions are installed.
+    - With libraries `css-inline` (0.18.0), `polars` (1.35.2), `plotnine` (0.15.1), `pyarrow` (22.0.0), `pyfixest` (0.40.1)
+
+The libraries and their dependencies are recorded in `pyproject.toml` and `uv.lock`. To restore the environment, open the project folder in your IDE and run `uv sync` in the terminal. If `uv` is not installed, install it first by running `pip install uv`. 
 
 ### Controlled Randomness
 
