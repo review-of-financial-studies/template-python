@@ -168,10 +168,10 @@ The provided code reproduces:
 - [X] All tables and figures in the paper
 - [ ] Selected tables and figures in the paper, as explained and justified below.
 
-| Figure/Table # | Program | Line Number | Output file | Note |
-|----------------|---------|-------------|-------------|------|
-| Figure 1 | code/analyze_data.py | 16-32 | results/figures/unemployment_inflation.png | Scatterplot with fitted line |
-| Table 1 | code/analyze_data.py | 34-39 | results/tables/phillips_regression.html | Regression results |
+| Figure/Table # | Program | Output file | Note |
+|----------------|---------|-------------|------|
+| Figure 1 | code/analyze_data.py | results/figures/unemployment_inflation.png | Scatterplot with fitted line |
+| Table 1 | code/analyze_data.py | results/tables/phillips_regression.html | Regression results |
 
 ## References
 
