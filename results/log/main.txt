@@ -1,0 +1,105 @@
+
+> import polars as pl
+
+> unemployment_rate = (
++     pl.read_csv("https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE")
++     .rename({"observation_date": "date", "UNRATE": "unemployment_rate"})
++     .filter(pl.col("date").is_not_null())
++     .unique(subset=["date"])
++     .sort("date")
++ )
+
+> unemployment_rate.write_parquet("data/raw/unemployment_rate.parquet")
+
+> cpi = (
++     pl.read_csv("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL")
++     .rename({"observation_date": "date", "CPIAUCSL": "cpi"})
++     .filter(pl.col("date").is_not_null())
++     .unique(subset=["date"])
++     .sort("date")
++ )
+
+> cpi.write_parquet("data/raw/cpi.parquet")
+
+> import polars as pl
+
+> unemployment_rate = pl.read_parquet("data/raw/unemployment_rate.parquet")
+
+> cpi = pl.read_parquet("data/raw/cpi.parquet")
+
+> macro_data = unemployment_rate.join(cpi, on="date", how="inner")
+
+> macro_data = macro_data.with_columns(
++     pl.col("date").str.to_date("%Y-%m-%d").alias("date")
++ ).sort("date")
+
+> macro_data = (
++     macro_data.with_columns(
++         pl.col("date").dt.offset_by("-12mo").alias("date_12mo_ago")
++     )
++     .join(
++         macro_data.select(["date", "cpi"]).rename(
++             {"cpi": "cpi_12mo_ago", "date": "date_12mo_ago"}
++         ),
++         on="date_12mo_ago",
++         how="left",
++     )
++     .with_columns(
++         (
++             (pl.col("cpi") - pl.col("cpi_12mo_ago"))
++             / pl.col("cpi_12mo_ago")
++             * 100
++         ).alias("inflation")
++     )
++     .drop_nulls(subset=["inflation", "unemployment_rate"])
++     .filter(pl.col("date") >= pl.date(1970, 1, 1))
++     .select(["date", "unemployment_rate", "inflation"])
++ )
+
+> macro_data.write_parquet("data/analysis/macro_data.parquet")
+
+> import polars as pl
+
+> import pyfixest as pf
+
+> from plotnine import (
++     aes,
++     element_rect,
++     geom_point,
++     geom_smooth,
++     ggplot,
++     labs,
++     theme,
++     theme_minimal,
++ )
+
+> macro_data = pl.read_parquet("data/analysis/macro_data.parquet")
+
+> plot = (
++     ggplot(macro_data, aes(x="inflation", y="unemployment_rate"))
++     + geom_point(color="blue", size=1.5, alpha=0.6)
++     + geom_smooth(method="lm", color="red", size=1)
++     + labs(
++         x="Inflation, y/y (%)",
++         y="Unemployment rate (%)",
++         title="Scatterplot of Unemployment vs. Inflation with Fitted Line",
++     )
++     + theme_minimal()
++     + theme(
++         panel_background=element_rect(fill="white"),
++         plot_background=element_rect(fill="white"),
++     )
++ )
+
+> plot.save(
++     "results/figures/unemployment_inflation.png", width=14, height=8, dpi=100
++ )
+PlotnineWarning: Saving 14 x 8 in image.
+PlotnineWarning: Filename: results/figures/unemployment_inflation.png
+
+> model = pf.feols("unemployment_rate ~ inflation", data=macro_data)
+
+> html_table = pf.etable([model]).as_raw_html()
+
+> with open("results/tables/phillips_regression.html", "w") as f:
++     f.write(html_table)
